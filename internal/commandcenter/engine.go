@@ -2,41 +2,99 @@ package commandcenter
 
 import (
 	"errors"
+	"fmt"
+	"math"
 	"sort"
+	"strings"
 )
 
-var ErrInvalidCommand = errors.New("command id and action are required")
+var ErrInvalidPosition = errors.New("invalid portfolio position snapshot")
 
-type Command struct {
-	ID       string
-	Action   string
-	Priority int
+type PositionSnapshot struct {
+	PortfolioID  string
+	PositionID   string
+	Currency     string
+	BookMinor    int64
+	CustodyMinor int64
 }
 
-type Result struct {
-	Accepted []Command
-	Rejected []Command
+type Reconciliation struct {
+	PortfolioID      string
+	Currency         string
+	BookMinor        int64
+	CustodyMinor     int64
+	DifferenceMinor  int64
+	MatchedPositions int
+	Exceptions       int
 }
 
-func Execute(commands []Command) (Result, error) {
-	result := Result{}
-	seen := make(map[string]bool)
-	for _, command := range commands {
-		if command.ID == "" || command.Action == "" {
-			return Result{}, ErrInvalidCommand
+type positionKey struct {
+	portfolioID string
+	currency    string
+	positionID  string
+}
+
+type portfolioKey struct {
+	portfolioID string
+	currency    string
+}
+
+func Reconcile(snapshots []PositionSnapshot) ([]Reconciliation, error) {
+	totals := make(map[portfolioKey]*Reconciliation)
+	seen := make(map[positionKey]struct{})
+	for _, snapshot := range snapshots {
+		if strings.TrimSpace(snapshot.PortfolioID) == "" ||
+			strings.TrimSpace(snapshot.PositionID) == "" ||
+			len(snapshot.Currency) != 3 ||
+			snapshot.Currency != strings.ToUpper(snapshot.Currency) ||
+			snapshot.BookMinor < 0 ||
+			snapshot.CustodyMinor < 0 {
+			return nil, fmt.Errorf("%w: portfolio, position, currency, and non-negative minor-unit values are required", ErrInvalidPosition)
 		}
-		if seen[command.ID] {
-			result.Rejected = append(result.Rejected, command)
-			continue
+		for _, character := range snapshot.Currency {
+			if character < 'A' || character > 'Z' {
+				return nil, fmt.Errorf("%w: currency must be three uppercase ASCII letters", ErrInvalidPosition)
+			}
 		}
-		seen[command.ID] = true
-		result.Accepted = append(result.Accepted, command)
+		key := positionKey{portfolioID: snapshot.PortfolioID, currency: snapshot.Currency, positionID: snapshot.PositionID}
+		if _, exists := seen[key]; exists {
+			return nil, fmt.Errorf("%w: duplicate position %q", ErrInvalidPosition, snapshot.PositionID)
+		}
+		seen[key] = struct{}{}
+
+		groupKey := portfolioKey{portfolioID: snapshot.PortfolioID, currency: snapshot.Currency}
+		total := totals[groupKey]
+		if total == nil {
+			total = &Reconciliation{PortfolioID: snapshot.PortfolioID, Currency: snapshot.Currency}
+			totals[groupKey] = total
+		}
+		if snapshot.BookMinor > math.MaxInt64-total.BookMinor ||
+			snapshot.CustodyMinor > math.MaxInt64-total.CustodyMinor {
+			return nil, fmt.Errorf("%w: aggregate amount overflow", ErrInvalidPosition)
+		}
+		total.BookMinor += snapshot.BookMinor
+		total.CustodyMinor += snapshot.CustodyMinor
+		if snapshot.BookMinor == snapshot.CustodyMinor {
+			total.MatchedPositions++
+		} else {
+			total.Exceptions++
+		}
 	}
-	sort.SliceStable(result.Accepted, func(i, j int) bool {
-		if result.Accepted[i].Priority == result.Accepted[j].Priority {
-			return result.Accepted[i].ID < result.Accepted[j].ID
+
+	result := make([]Reconciliation, 0, len(totals))
+	for _, total := range totals {
+		if total.CustodyMinor >= total.BookMinor {
+			total.DifferenceMinor = total.CustodyMinor - total.BookMinor
+		} else {
+			total.DifferenceMinor = -(total.BookMinor - total.CustodyMinor)
 		}
-		return result.Accepted[i].Priority > result.Accepted[j].Priority
+		result = append(result, *total)
+	}
+	sort.Slice(result, func(i, j int) bool {
+		if result[i].PortfolioID == result[j].PortfolioID {
+			return result[i].Currency < result[j].Currency
+		}
+		return result[i].PortfolioID < result[j].PortfolioID
 	})
 	return result, nil
 }

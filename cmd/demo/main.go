@@ -8,12 +8,16 @@ import (
 )
 
 func main() {
-	result, err := commandcenter.Execute([]commandcenter.Command{
-		{ID: "primary", Action: "transaction", Priority: 5},
-		{ID: "secondary", Action: "transaction", Priority: 2},
+	result, err := commandcenter.Reconcile([]commandcenter.PositionSnapshot{
+		{PortfolioID: "sample-retirement", PositionID: "sample-fund-a", Currency: "USD", BookMinor: 125000, CustodyMinor: 125000},
+		{PortfolioID: "sample-retirement", PositionID: "sample-fund-b", Currency: "USD", BookMinor: 50000, CustodyMinor: 49900},
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("Financial operations: %v\n", result.Accepted)
+	fmt.Println("Synthetic portfolio position reconciliation (minor currency units):")
+	for _, row := range result {
+		fmt.Printf("%s %s book=%d custody=%d difference=%d exceptions=%d\n",
+			row.PortfolioID, row.Currency, row.BookMinor, row.CustodyMinor, row.DifferenceMinor, row.Exceptions)
+	}
 }
