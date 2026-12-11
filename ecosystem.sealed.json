@@ -1,0 +1,8 @@
+{
+  "algorithm": "aes-256-gcm",
+  "repository": "eco-finance-command-center",
+  "iv": "ph3b6nd1u_QBUsLP",
+  "authTag": "2VKS1ylmhLGHQE6Ff0yIFg",
+  "ciphertext": "rxq8WW7r5Z7vRGXPlC2e3gDcIItUGS4RdGsV2kITW34s2zR6FvY0qqwA373xTAkoMIgW4vOnxzNlYzZkLJabnczAakgpQqkGLw5629h7fk6ETSlXbQWXkZw2Irt3TyJ6hxVgvTmAVfomM_sCWbSH7pJNR8rRW3VDHWzNxeGCujm7As50xSr3rWdpm7bUUOfNmbcB-Etx2Avzx2LPiDLnlRKGVaqcesMhiCabUET2sS5imxXe6Aebr0FvkEL-IZ5LRm5mAZHkGSGLq79rs6iFZLppFbnFM2Ftqh7Jm3Ys0H-u95RrX-IjdHG95PhDHVQAMS1DB31x0GTvw8nub38JJ_AcSwimXDQzuiYpKjW_ZSHTRDSIzgNbInKpffWV1A0N-ABjxF8kv4uUn_9k1QlrdxNmqXE9HgDcf8gwhHOSOkcReTYcym5d6Gv-NmDZgsX_k7UtDPNMOqFsl-rXE1O03CmdcKJUREDkG8eVy2ICfcYWx_P5Uc5LTdqPvO3Ww1NupTGd8ZX7LzYQ4yYhPJeMeb0HMg9OqlcXTrJhltohDYZN7jg2kxi2DN600Tfpsze5Sj3XWLYWGGlBv-3RVkbc4ceCe1ha2c0C9suFjYxIKa8X1deQRG1fWjSHCc1ZLtTwx2SIiI4JvVuOrGEf-eomWTK7ktnoZGMGk4j9rrXIbGN1oCtJZ3SIQD4LamhskbR7iCR24umjdX1Kk4oP1CKFmLppQ4qSbtzTU-dAgkDr9NrX7PQCM_jg6mMw1Id13pu9d7Hf5Q",
+  "encryptedAt": "2026-12-11T07:17:14.848Z"
+}
