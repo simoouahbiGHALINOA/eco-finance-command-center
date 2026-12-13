@@ -75,13 +75,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 💳 🏦 🎛️ 📊 🧰 🧁 🦥 Finance Command Center
+## 💳 Finance Command Center
 
-**About:** Offline financial operations tool that reconciles target and observed portfolio positions.
+**About 🏦:** Offline financial operations tool that reconciles target 🎛️ and observed portfolio positions. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-finance-command-center/](https://simoouahbighalinoa.github.io/eco-finance-command-center/)
+📊 **Website:** [https://simoouahbighalinoa.github.io/eco-finance-command-center/](https://simoouahbighalinoa.github.io/eco-finance-command-center/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🧁
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🦥 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
